@@ -25,8 +25,25 @@ public class PizzaCutter {
       if (diameter >= 6 && diameter <= 24) {
         validInput = true;
       } else {
-        System.out.println("Error: Pizza must have a diameter in the range of 6\" to 24\"! Please try again.");
+        System.out.println("Error: Pizza must have a diameter in the range of 6\" to 24\" inclusive! Please try again.");
       }
     } while (!validInput);
+
+    // Determine the number of slices based on diameter
+    int slices;
+
+    if (diameter < 8) {
+      slices = 4;
+    } else if (diameter < 12) {
+      slices = 6;
+    }  else if (diameter < 14) {
+      slices = 8;
+    } else if (diameter < 16) {
+      slices = 10;
+    } else if (diameter < 20) {
+      slices = 12;
+    } else {
+      slices = 16;
+    }
   }
 }
