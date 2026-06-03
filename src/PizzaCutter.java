@@ -45,5 +45,12 @@ public class PizzaCutter {
     } else {
       slices = 16;
     }
+
+    // Calculate total pizza area
+    double radius = diameter / 2;
+    double totalArea = Math.PI * Math.pow(radius, 2);
+
+    // Calculate area per slice
+    double areaPerSlice = totalArea / slices;
   }
 }
