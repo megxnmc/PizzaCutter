@@ -52,5 +52,11 @@ public class PizzaCutter {
 
     // Calculate area per slice
     double areaPerSlice = totalArea / slices;
+
+    // Display results
+    System.out.printf("A %.0f\" pizza will yield %d slices. %n", diameter, slices);
+    System.out.printf("Each slice will have an area of %.2f square inches.%n", areaPerSlice);
+
+    input.close();
   }
 }
