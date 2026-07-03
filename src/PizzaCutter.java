@@ -12,6 +12,8 @@ import java.util.Scanner;
 public class PizzaCutter {
   public static void main(String[] args) {
     Scanner input = new Scanner(System.in);
+    final int[] DIAMETERS = {8, 12, 14, 16, 20, 24};
+    final int[] SLICES = {4, 6, 8, 10, 12, 16};
 
     // Declare Variables
     double diameter;
@@ -20,6 +22,10 @@ public class PizzaCutter {
     // Loop until the user enters a valid diameter
     do {
       System.out.print("Please enter the diameter of your pizza: ");
+      while (!input.hasNextDouble()) {
+        System.out.println("That's not a valid diameter. Try again.");
+        input.next();
+      }
       diameter = input.nextDouble();
 
       if (diameter >= 6 && diameter <= 24) {
@@ -30,8 +36,15 @@ public class PizzaCutter {
     } while (!validInput);
 
     // Determine the number of slices based on diameter
-    int slices;
+    int slices = 16;
 
+    for (int index = 0; index < SLICES.length; index++) {
+      if (diameter < DIAMETERS[index]) {
+        slices = SLICES[index];
+        break;
+      }
+    }
+    /*
     if (diameter < 8) {
       slices = 4;
     } else if (diameter < 12) {
@@ -45,6 +58,7 @@ public class PizzaCutter {
     } else {
       slices = 16;
     }
+     */
 
     // Calculate total pizza area
     double radius = diameter / 2;
